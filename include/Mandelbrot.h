@@ -16,5 +16,9 @@ struct imaginary
     double im;
 };
 
+
+imaginary squareIm(imaginary num);
+
+
 int simCoord(std::vector<int> coords, int iterations);
 void checkDivergance(std::vector<int> pixels);
