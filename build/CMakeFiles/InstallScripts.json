@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/aiden/Documents/Coding/Mandelbrot-Viewer/build/cmake_install.cmake"
+		"C:/Users/aiden/Documents/Coding/Mandelbrot-Viewer/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

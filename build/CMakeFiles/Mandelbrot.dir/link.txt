@@ -1,1 +1,3 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/Mandelbrot.dir/link.d CMakeFiles/Mandelbrot.dir/src/main.cpp.o -o Mandelbrot  /usr/lib/libsfml-graphics.so.3.1.0 /usr/lib/libsfml-window.so.3.1.0 /usr/lib/libsfml-system.so.3.1.0
+C:\msys64\ucrt64\bin\cmake.exe -E rm -f CMakeFiles\Mandelbrot.dir/objects.a
+C:\msys64\ucrt64\bin\ar.exe qc CMakeFiles\Mandelbrot.dir/objects.a @CMakeFiles\Mandelbrot.dir\objects1.rsp
+C:\msys64\ucrt64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\Mandelbrot.dir/objects.a -Wl,--no-whole-archive -o Mandelbrot.exe -Wl,--out-implib,libMandelbrot.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\Mandelbrot.dir\linkLibs.rsp

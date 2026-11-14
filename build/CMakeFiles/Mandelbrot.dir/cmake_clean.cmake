@@ -1,9 +1,10 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/Mandelbrot.dir/link.d"
-  "CMakeFiles/Mandelbrot.dir/src/main.cpp.o"
-  "CMakeFiles/Mandelbrot.dir/src/main.cpp.o.d"
-  "Mandelbrot"
+  "CMakeFiles/Mandelbrot.dir/src/main.cpp.obj"
+  "CMakeFiles/Mandelbrot.dir/src/main.cpp.obj.d"
+  "Mandelbrot.exe"
+  "Mandelbrot.exe.manifest"
   "Mandelbrot.pdb"
+  "libMandelbrot.dll.a"
 )
 
 # Per-language clean rules from dependency scanning.
