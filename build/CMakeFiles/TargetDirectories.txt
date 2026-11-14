@@ -1,0 +1,3 @@
+/home/aiden/Documents/Coding/Mandelbrot-Viewer/build/CMakeFiles/Mandelbrot.dir
+/home/aiden/Documents/Coding/Mandelbrot-Viewer/build/CMakeFiles/edit_cache.dir
+/home/aiden/Documents/Coding/Mandelbrot-Viewer/build/CMakeFiles/rebuild_cache.dir
