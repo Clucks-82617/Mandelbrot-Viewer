@@ -4,18 +4,29 @@
 // Z_n+1 = (z_0)^2 + c 
 
 
-imaginary squareIm(imaginary num) 
+imaginary squareIm(imaginary z) 
 {
-    imaginary z;
-    z.re = (num.re * num.re) - (num.im * num.im);
-    z.im = (2*(num.re * num.im));
+    // squaring a complex number (x+iy)^2 = x^2 + 2xyi - y^2
+    imaginary sqrz;
+    sqrz.re = (z.re * z.re) - (z.im * z.im);
+    sqrz.im = (2*(z.re * z.im));
 
-    return z;
+    return sqrz;
 }
+
+int modSquared(imaginary z)
+{
+    int modz;
+    imaginary sqrz = squareIm(z);
+    
+    modz = sqrz.re + sqrz.im;
+    return modz;
+}
+
 
 int simcoord(point coord, int iterations) 
 {
-    // squaring a complex number (x+iy)^2 = x^2 + 2xyi - y^2
+    
     imaginary z;
     imaginary z_temp;
 
@@ -26,8 +37,10 @@ int simcoord(point coord, int iterations)
         z_temp = squareIm(z);
         z.re = z_temp.re + (coord.x);
         z.im = z_temp.im + (coord.y);
+
+        if (modSquared(z) > 4) {
+            std::cout << "(" << coord.x << "," << coord.y << ") diverged at " << iterations <<" iterations"; 
+        }
     }
 }
 
-void checkDivergance(std::vector<int> pixels)
-{}

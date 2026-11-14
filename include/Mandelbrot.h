@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <iostream>
 
 std::vector<int> pixels;
 std::vector<bool> doesDiverge;
@@ -18,7 +19,6 @@ struct imaginary
 
 
 imaginary squareIm(imaginary num);
-
+imaginary modIm(imaginary num);
 
 int simCoord(std::vector<int> coords, int iterations);
-void checkDivergance(std::vector<int> pixels);
