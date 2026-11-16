@@ -1,6 +1,6 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
-
+#include "Mandelbrot.h"
 
 int main() {
 

@@ -1,6 +1,7 @@
 #include "Mandelbrot.h"
 
 
+
 // Z_n+1 = (z_0)^2 + c 
 
 
@@ -42,5 +43,6 @@ int simcoord(point coord, int iterations)
             std::cout << "(" << coord.x << "," << coord.y << ") diverged at " << iterations <<" iterations"; 
         }
     }
+    return 0;
 }
 

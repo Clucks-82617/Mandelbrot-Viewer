@@ -19,6 +19,6 @@ struct imaginary
 
 
 imaginary squareIm(imaginary num);
-imaginary modIm(imaginary num);
+int modSquared(imaginary num);
 
-int simCoord(std::vector<int> coords, int iterations);
+int simCoord(point coord, int iterations);
