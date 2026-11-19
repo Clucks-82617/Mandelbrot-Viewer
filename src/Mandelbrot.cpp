@@ -25,7 +25,7 @@ int modSquared(imaginary z)
 }
 
 
-int simcoord(point coord, int iterations) 
+bool doesDiverge(point coord, int iterations) 
 {
     
     imaginary z;
@@ -40,9 +40,10 @@ int simcoord(point coord, int iterations)
         z.im = z_temp.im + (coord.y);
 
         if (modSquared(z) > 4) {
-            std::cout << "(" << coord.x << "," << coord.y << ") diverged at " << iterations <<" iterations"; 
+            std::cout << "(" << coord.x << "," << coord.y << ") diverged at " << j <<" iterations";
+            return true; 
         }
     }
-    return 0;
+    return false;
 }
 

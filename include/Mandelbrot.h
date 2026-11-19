@@ -2,9 +2,6 @@
 #include <vector>
 #include <iostream>
 
-std::vector<int> pixels;
-std::vector<bool> doesDiverge;
-
 struct point 
 {
     double x;
@@ -21,4 +18,4 @@ struct imaginary
 imaginary squareIm(imaginary num);
 int modSquared(imaginary num);
 
-int simCoord(point coord, int iterations);
+bool doesDiverge(point coord, int iterations);
