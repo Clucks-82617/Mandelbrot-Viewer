@@ -25,7 +25,7 @@ int modSquared(imaginary z)
 }
 
 
-bool doesDiverge(point coord, int iterations) 
+bool doesDiverge(cartesian coord, int iterations) 
 {
     
     imaginary z;
@@ -47,3 +47,11 @@ bool doesDiverge(point coord, int iterations)
     return false;
 }
 
+cartesian genImCoord(int scaleFactor, float zoomFactor, cartesian xyCoord)
+{
+    cartesian outputCoord;
+    outputCoord.x = xyCoord.x * scaleFactor * zoomFactor;
+    outputCoord.y = xyCoord.y * scaleFactor * zoomFactor;
+
+    return outputCoord;
+}

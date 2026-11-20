@@ -2,7 +2,7 @@
 #include <vector>
 #include <iostream>
 
-struct point 
+struct cartesian 
 {
     double x;
     double y;
@@ -18,4 +18,6 @@ struct imaginary
 imaginary squareIm(imaginary num);
 int modSquared(imaginary num);
 
-bool doesDiverge(point coord, int iterations);
+bool doesDiverge(cartesian coord, int iterations);
+
+cartesian genImCoord(int scaleFactor, float zoomFactor,  cartesian xyCoord);
