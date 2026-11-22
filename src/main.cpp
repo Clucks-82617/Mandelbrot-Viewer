@@ -1,9 +1,10 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include "Mandelbrot.h"
-#include "config.h"
+#include "Config.h"
 
 int main() {
+
 
 sf::RenderWindow window(
     sf::VideoMode({WIDTH, HEIGHT}),

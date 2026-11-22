@@ -1,5 +1,5 @@
 #include "Mandelbrot.h"
-#include "config.h"
+
 
 
 // Z_n+1 = (z_0)^2 + c 
@@ -47,12 +47,12 @@ int doesDiverge(Cartesian coord, int iterations)
     return 0;
 }
 
-Complex genImCoord(double scaleFactor, double zoomFactor, Cartesian xyCoord)
+Complex genImCoord(Cartesian xyCoord, double zoomFactor, double scaleFactor)
 {
     Complex outputCoord;
     // making the centre around the middle of the screen (instead of top left)
-    outputCoord.re = xyCoord.x - (WIDTH/2);
-    outputCoord.im = (HEIGHT/2) - xyCoord.y;
+    outputCoord.re = xyCoord.x - (WIDTH/2.0);
+    outputCoord.im = (HEIGHT/2.0) - xyCoord.y;
 
     outputCoord.re = ((outputCoord.re / zoomFactor) * scaleFactor) + centre.re;
     outputCoord.im = ((outputCoord.im / zoomFactor) * scaleFactor) + centre.im;
