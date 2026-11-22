@@ -1,11 +1,12 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include "Mandelbrot.h"
+#include "config.h"
 
 int main() {
 
 sf::RenderWindow window(
-    sf::VideoMode({800, 600}),
+    sf::VideoMode({WIDTH, HEIGHT}),
     "Mandelbrot Explorer"
 );
 

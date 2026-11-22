@@ -2,22 +2,22 @@
 #include <vector>
 #include <iostream>
 
-struct cartesian 
+struct Cartesian 
 {
     double x;
     double y;
 };
 
-struct imaginary
+struct Complex
 {
     double re;
     double im;
 };
 
 
-imaginary squareIm(imaginary num);
-int modSquared(imaginary num);
+Complex squareIm(Complex num);
+double modSquared(Complex num);
 
-bool doesDiverge(cartesian coord, int iterations);
+int doesDiverge(Cartesian coord, int iterations);
 
-cartesian genImCoord(int scaleFactor, float zoomFactor,  cartesian xyCoord);
+Complex genImCoord(double scaleFactor, double zoomFactor,  Cartesian xyCoord);
