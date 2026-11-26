@@ -2,8 +2,8 @@
 
 struct Cartesian 
 {
-    double x;
-    double y;
+    int x;
+    int y;
 };
 
 struct Complex

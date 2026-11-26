@@ -1,7 +1,6 @@
 #include "Mandelbrot.h"
 
 
-
 // Z_n+1 = (z_0)^2 + c 
 
 
@@ -47,15 +46,30 @@ int doesDiverge(Cartesian coord, int iterations)
     return 0;
 }
 
-Complex genImCoord(Cartesian xyCoord, double zoomFactor, double scaleFactor)
+Complex genComplexCoord(Cartesian xyCoord, double zoomFactor, double scaleFactor)
 {
     Complex outputCoord;
     // making the centre around the middle of the screen (instead of top left)
     outputCoord.re = xyCoord.x - (WIDTH/2.0);
     outputCoord.im = (HEIGHT/2.0) - xyCoord.y;
 
+    // using scalefactor to make them into complex coords and zoomfactor for zoom
     outputCoord.re = ((outputCoord.re / zoomFactor) * scaleFactor) + centre.re;
     outputCoord.im = ((outputCoord.im / zoomFactor) * scaleFactor) + centre.im;
 
+    std::cout << outputCoord.re << "\n" << outputCoord.im;
     return outputCoord;
 }
+
+// uses genComplexCoord to convert all cartesian coords to
+void convertAllCoords() 
+{
+    for (int y=0;y>HEIGHT;y++) {
+        for (int x=0;x>WIDTH; x++) {
+            Complex compCoord = genComplexCoord({x, y});
+            compCoords[y][x] = {compCoord.re, compCoord.im};
+        }
+    }
+
+    std::cout << "completed";
+};

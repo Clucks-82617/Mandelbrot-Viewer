@@ -5,31 +5,32 @@
 
 int main() {
 
+convertAllCoords();
 
-sf::RenderWindow window(
-    sf::VideoMode({WIDTH, HEIGHT}),
-    "Mandelbrot Explorer"
-);
+// sf::RenderWindow window(
+//     sf::VideoMode({WIDTH, HEIGHT}),
+//     "Mandelbrot Explorer"
+// );
 
 
-while (window.isOpen())
-{
-    // Handle events
-    while (const std::optional event = window.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-        {
-            window.close();
-        }
-    }
+// while (window.isOpen())
+// {
+//     // Handle events
+//     while (const std::optional event = window.pollEvent())
+//     {
+//         if (event->is<sf::Event::Closed>())
+//         {
+//             window.close();
+//         }
+//     }
 
-    // Clear previous frame
-    window.clear(sf::Color::Black);
+//     // Clear previous frame
+//     window.clear(sf::Color::Black);
 
-    // Drawing goes here
+//     // Drawing goes here
 
-    // Display the new frame
-    window.display();
-}
+//     // Display the new frame
+//     window.display();
+// }
 
 }
