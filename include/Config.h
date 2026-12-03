@@ -6,5 +6,7 @@ const int HEIGHT = 600;
 
 const double SCALE_FACTOR = 3.5/WIDTH;
 
+
+
 inline Complex centre = {-0.5, 0.0};
 inline std::vector<std::vector<Complex>> compCoords(HEIGHT, std::vector<Complex>(WIDTH));
