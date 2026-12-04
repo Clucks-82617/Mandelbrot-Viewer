@@ -3,24 +3,52 @@
 #include "Mandelbrot.h"
 #include "Config.h"
 
+sf::Color colourGradient(Complex coord)
+{
+    int result = doesDiverge(coord, 200);
+
+    if (result == 0) {
+        return sf::Color::Black;
+    }
+    if (result < 50) {
+        return sf::Color::Blue;
+    }
+    if (result < 150) {
+        return sf::Color::Cyan;
+    }
+    if (result < 250) {
+        return sf::Color::Green;
+    }
+    if (result < 400) {
+        return sf::Color::Yellow;
+    }
+    if (result < 550) {
+        return sf::Color(255, 170, 0); // Orange
+    }
+    if (result < 750) {
+        return sf::Color::Red;
+    }
+    if (result < 850) {
+        return sf::Color::Magenta;
+    }
+    if (result < 1000) {
+        return sf::Color::White;
+    }
+    else {
+        return sf::Color(100, 100, 100);
+    }
+}
+
 void displaySet(sf::Image& image)
 {
     int zerocount = 0;
     Complex tempCompCoord;
     for (int y=0; y<HEIGHT; y++) {
         for (int x=0; x<WIDTH; x++) {
-            tempCompCoord = genComplexCoord({x,y});
-            int result = doesDiverge(tempCompCoord);
-
-            if (result == 0){   
-                image.setPixel({x,y}, sf::Color::Black);
-            } else {
-                image.setPixel({x,y}, sf::Color::White);
-                zerocount ++;
-            }
+            tempCompCoord = genComplexCoord({x,y}, Zoom_Factor);
+            image.setPixel({x,y}, colourGradient(tempCompCoord));
         }
     }
-    std::cout << zerocount;
 }
 
 int main() {
@@ -35,14 +63,9 @@ int main() {
     sf::Image image({WIDTH, HEIGHT},  sf::Color::White);
     convertAllCoords();
 
-    // for (int y=0; y<HEIGHT; y++) {
-    //     for (int x=0; x<WIDTH; x++) {
-    //         Complex compCoord = genComplexCoord({x,y});
-    //         std::cout << "(" << compCoord.re <<", " << compCoord.im <<  ") Diverges at: "<< doesDiverge(compCoord);
-    //     }
-    // }    
     
-    displaySet(image);
+    
+    
         
 
     while (window.isOpen())
@@ -50,12 +73,24 @@ int main() {
         // Handle events
         while (const std::optional event = window.pollEvent())
         {
+            if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+                if (key->code == sf::Keyboard::Key::Equal) {                    
+                    Zoom_Factor += 0.5;
+                }
+                if (key->code == sf::Keyboard::Key::Hyphen) {
+                    if (Zoom_Factor > 1) {
+                    Zoom_Factor -= 0.5;
+                    }
+                }
+
+            }
             if (event->is<sf::Event::Closed>())
             {
                 window.close();
             }
         }
-
+        
+        displaySet(image);
 
         sf::Texture texture(image);
         sf::Sprite sprite(texture);

@@ -61,11 +61,11 @@ Complex genComplexCoord(Cartesian xyCoord, double zoomFactor, double scaleFactor
 }
 
 // uses genComplexCoord to convert all cartesian coords to complex
-void convertAllCoords() 
+void convertAllCoords(double zoomFactor) 
 {
     for (int y=0;y<HEIGHT;y++) {
         for (int x=0;x<WIDTH; x++) {
-            Complex compCoord = genComplexCoord({x, y});
+            Complex compCoord = genComplexCoord({x, y}, zoomFactor);
             compCoords[y][x] = {compCoord.re, compCoord.im};
         }
     }

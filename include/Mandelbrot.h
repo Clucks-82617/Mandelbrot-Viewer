@@ -14,4 +14,4 @@ Complex genComplexCoord(Cartesian xyCoord, double zoomFactor=1, double scaleFact
 void genAllComplexCoords(Cartesian xyCoord);
 
 
-void convertAllCoords();
+void convertAllCoords(double zoomFactor=1.00);
