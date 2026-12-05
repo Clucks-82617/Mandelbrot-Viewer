@@ -40,16 +40,22 @@ sf::Color colourGradient(Complex coord)
     }
 }
 
-void displaySet(sf::Image& image)
+void displaySet(sf::Image& image, Complex centre)
 {
     int zerocount = 0;
     Complex tempCompCoord;
     for (int y=0; y<HEIGHT; y++) {
         for (int x=0; x<WIDTH; x++) {
-            tempCompCoord = genComplexCoord({x,y}, Zoom_Factor);
+            tempCompCoord = genComplexCoord({x,y}, Zoom_Factor, centre);
             image.setPixel({x,y}, colourGradient(tempCompCoord));
         }
     }
+}
+
+double pan() 
+{
+    double CentreChange = (20/Zoom_Factor)*SCALE_FACTOR;
+    return CentreChange;
 }
 
 int main() {
@@ -85,7 +91,24 @@ int main() {
                     hasChanged = true;  
                     }
                 }
+                if (key->code == sf::Keyboard::Key::Left) {
+                    Centre.re -= pan();
+                    hasChanged = true;
 
+                }
+                if (key->code == sf::Keyboard::Key::Right) {
+                    Centre.re += pan();
+                    hasChanged = true;  
+                }
+                if (key->code == sf::Keyboard::Key::Up) {
+                    Centre.im += pan();
+                    hasChanged = true;
+
+                }
+                if (key->code == sf::Keyboard::Key::Down) {
+                    Centre.im -= pan();
+                    hasChanged = true;  
+                }
             }
             if (event->is<sf::Event::Closed>())
             {
@@ -94,7 +117,7 @@ int main() {
         }
 
         if (hasChanged) {
-            displaySet(image);
+            displaySet(image, Centre);
             hasChanged = false;
         }
 

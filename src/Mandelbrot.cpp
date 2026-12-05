@@ -45,7 +45,7 @@ int doesDiverge(Complex coord, int iterations)
     return 0;
 }
 
-Complex genComplexCoord(Cartesian xyCoord, double zoomFactor, double scaleFactor)
+Complex genComplexCoord(Cartesian xyCoord, double zoomFactor, Complex centre, double scaleFactor)
 {
     Complex outputCoord;
     // making the centre around the middle of the screen (instead of top left)
