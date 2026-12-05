@@ -3,6 +3,7 @@
 #include "Mandelbrot.h"
 #include "Config.h"
 
+// Change colour of pixels based on divergance rate
 sf::Color colourGradient(Complex coord)
 {
     int result = doesDiverge(coord, 200);
@@ -76,10 +77,12 @@ int main() {
             if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
                 if (key->code == sf::Keyboard::Key::Equal) {                    
                     Zoom_Factor += 0.5;
+                    hasChanged = true;
                 }
                 if (key->code == sf::Keyboard::Key::Hyphen) {
                     if (Zoom_Factor > 1) {
                     Zoom_Factor -= 0.5;
+                    hasChanged = true;  
                     }
                 }
 
@@ -89,8 +92,11 @@ int main() {
                 window.close();
             }
         }
-        
-        displaySet(image);
+
+        if (hasChanged) {
+            displaySet(image);
+            hasChanged = false;
+        }
 
         sf::Texture texture(image);
         sf::Sprite sprite(texture);
