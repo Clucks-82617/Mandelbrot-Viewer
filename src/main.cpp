@@ -4,36 +4,53 @@
 #include "Config.h"
 
 // Change colour of pixels based on divergance rate
-sf::Color colourGradient(Complex coord)
+sf::Color gradient(double currentIteration, double startIteration, double endIteration, sf::Color startColour, sf::Color endColour)
 {
-    int result = doesDiverge(coord, 200);
+    sf::Color gradColour;
+    double gradFactor = (currentIteration-startIteration) / (endIteration-startIteration);    
+    
+    gradColour.r = startColour.r + (endColour.r-startColour.r) * gradFactor;
+    gradColour.b = startColour.b + (endColour.b-startColour.b) * gradFactor;
+    gradColour.g = startColour.g + (endColour.g-startColour.g) * gradFactor;
+
+    return gradColour;
+}
+
+
+sf::Color getColour(Complex coord)
+{
+    double result = doesDiverge(coord, Iterations);
+    double percentResult = (result / Iterations);
 
     if (result == 0) {
         return sf::Color::Black;
     }
-    if (result < 50) {
-        return sf::Color::Blue;
+    if (percentResult >= 0 && percentResult < 0.01) {
+        return gradient(result, 0, 0.01*Iterations, sf::Color::Black, Palette::deepNavy);
     }
-    if (result < 150) {
-        return sf::Color::Cyan;
+    if (percentResult >= 0.01 && percentResult < 0.03) {
+        return gradient(result, 0.01*Iterations, 0.03*Iterations, Palette::deepNavy, Palette::darkBlue);
     }
-    if (result < 250) {
-        return sf::Color::Green;
+    if (percentResult >= 0.03 && percentResult < 0.08) {
+        return gradient(result, 0.03*Iterations, 0.08*Iterations, Palette::darkBlue, Palette::royalBlue);
     }
-    if (result < 400) {
-        return sf::Color::Yellow;
+    if (percentResult >= 0.08 && percentResult < 0.18) {
+        return gradient(result, 0.08*Iterations, 0.18*Iterations, Palette::royalBlue, Palette::electricBlue);
     }
-    if (result < 550) {
-        return sf::Color(255, 170, 0); // Orange
+    if (percentResult >= 0.18 && percentResult < 0.35) {
+        return gradient(result, 0.18*Iterations, 0.35*Iterations, Palette::electricBlue, Palette::brightCyan);
     }
-    if (result < 750) {
-        return sf::Color::Red;
+    if (percentResult >= 0.35 && percentResult < 0.55) {
+        return gradient(result, 0.35*Iterations, 0.55*Iterations, Palette::brightCyan, Palette::paleCyan);
     }
-    if (result < 850) {
-        return sf::Color::Magenta;
+    if (percentResult >= 0.55 && percentResult < 0.75) {
+        return gradient(result, 0.55*Iterations, 0.75*Iterations, Palette::paleCyan, Palette::goldenYellow);
     }
-    if (result < 1000) {
-        return sf::Color::White;
+    if (percentResult >= 0.75 && percentResult < 0.90) {
+        return gradient(result, 0.75*Iterations, 0.90*Iterations, Palette::goldenYellow, Palette::paleGold);
+    }
+    if (percentResult >= 0.90 && percentResult < 1.0) {
+        return gradient(result, 0.90*Iterations, 1.0*Iterations, Palette::paleGold, sf::Color::White);
     }
     else {
         return sf::Color(100, 100, 100);
@@ -44,10 +61,10 @@ void displaySet(sf::Image& image, Complex centre)
 {
     int zerocount = 0;
     Complex tempCompCoord;
-    for (int y=0; y<HEIGHT; y++) {
-        for (int x=0; x<WIDTH; x++) {
+    for (unsigned int y=0; y<HEIGHT; y++) {
+        for (unsigned int x=0; x<WIDTH; x++) {
             tempCompCoord = genComplexCoord({x,y}, Zoom_Factor, centre);
-            image.setPixel({x,y}, colourGradient(tempCompCoord));
+            image.setPixel({x,y}, getColour(tempCompCoord));
         }
     }
 }
@@ -71,9 +88,7 @@ int main() {
     convertAllCoords();
 
     
-    
-    
-        
+
 
     while (window.isOpen())
     {

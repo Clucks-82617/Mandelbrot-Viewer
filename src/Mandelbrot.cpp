@@ -23,7 +23,7 @@ double modSquared(Complex z)
     return modz;
 }
 
-
+// Returns the number of iterations a coord takes to escape, 0 = didnt diverge
 int doesDiverge(Complex coord, int iterations) 
 {
     
@@ -45,6 +45,7 @@ int doesDiverge(Complex coord, int iterations)
     return 0;
 }
 
+// Converts a coord (sfml starts from top left) to complex centred around the middle
 Complex genComplexCoord(Cartesian xyCoord, double zoomFactor, Complex centre, double scaleFactor)
 {
     Complex outputCoord;
