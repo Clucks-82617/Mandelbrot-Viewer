@@ -83,11 +83,14 @@ int main() {
         "Mandelbrot Explorer"
     );
 
+
+
     // Make an image that will be used to change the colour of inddividual pixels - might add optimisations later
     sf::Image image({WIDTH, HEIGHT},  sf::Color::White);
     convertAllCoords();
 
-    
+    sf::Texture texture(image);
+    sf::Sprite sprite(texture);    
 
 
     while (window.isOpen())
@@ -97,12 +100,12 @@ int main() {
         {
             if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
                 if (key->code == sf::Keyboard::Key::Equal) {                    
-                    Zoom_Factor += 0.5;
+                    Zoom_Factor *= 1.35;
                     hasChanged = true;
                 }
                 if (key->code == sf::Keyboard::Key::Hyphen) {
                     if (Zoom_Factor > 1) {
-                    Zoom_Factor -= 0.5;
+                    Zoom_Factor /= 1.35;
                     hasChanged = true;  
                     }
                 }
@@ -133,11 +136,11 @@ int main() {
 
         if (hasChanged) {
             displaySet(image, Centre);
+            texture.update(image);
             hasChanged = false;
         }
 
-        sf::Texture texture(image);
-        sf::Sprite sprite(texture);
+
 
         // Clear previous frame
         window.clear(sf::Color::Black);

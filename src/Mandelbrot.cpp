@@ -45,7 +45,7 @@ int doesDiverge(Complex coord, int iterations)
     return 0;
 }
 
-// Converts a coord (sfml starts from top left) to complex centred around the middle
+// Converts a coord (sfml starts from top left) to complex centred around the`
 Complex genComplexCoord(Cartesian xyCoord, double zoomFactor, Complex centre, double scaleFactor)
 {
     Complex outputCoord;
