@@ -8,7 +8,7 @@ const int HEIGHT = 600;
 
 const double SCALE_FACTOR = 3.5/WIDTH;
 
-inline double Iterations = 200.0;
+inline double Iterations = 400.0;
 inline bool hasChanged = true;
 inline double Zoom_Factor = 1.00;
 inline Complex Centre = {-0.5, 0.0};

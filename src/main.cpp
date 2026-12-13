@@ -98,7 +98,8 @@ int main() {
         // Handle events
         while (const std::optional event = window.pollEvent())
         {
-            if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+            if (const auto* key = event->getIf<sf::Event::KeyPressed>()) 
+            {
                 if (key->code == sf::Keyboard::Key::Equal) {                    
                     Zoom_Factor *= 1.35;
                     hasChanged = true;
@@ -128,6 +129,21 @@ int main() {
                     hasChanged = true;  
                 }
             }
+            
+            else if (const auto* wheel = event->getIf<sf::Event::MouseWheelScrolled>()) 
+            {
+                if (wheel->wheel == sf::Mouse::Wheel::Vertical) {
+                    if (wheel->delta>0) {
+                        Zoom_Factor *= 1.35f;
+                        hasChanged = true;
+                    } 
+                    else if (wheel->delta<0) {
+                        Zoom_Factor /= 1.35f;
+                        hasChanged = true;
+                    }
+                }
+            } 
+
             if (event->is<sf::Event::Closed>())
             {
                 window.close();
