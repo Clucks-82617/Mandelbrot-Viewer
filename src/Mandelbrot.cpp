@@ -32,6 +32,10 @@ int doesDiverge(Complex coord, int iterations)
 
     z.im = 0; 
     z.re = 0;
+    
+    if (isCardioid(coord)) {
+        return 0;
+    }
 
     for (int i=1; i<=(iterations); i++) {
         z_temp = squareIm(z);

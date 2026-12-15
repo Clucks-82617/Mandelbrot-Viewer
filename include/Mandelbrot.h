@@ -2,7 +2,7 @@
 #include <vector>
 #include <iostream>
 #include "Config.h"
-
+#include "Optimisations.h"
 
 
 Complex squareIm(Complex num);
